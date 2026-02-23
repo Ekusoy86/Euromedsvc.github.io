@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Euro Medical Services Sdn. Bhd. - EMS</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --navy-blue: #1e3a8a;
+            --dark-blue: #1e40af;
+            --medium-gray: #6b7280;
+            --dark-gray: #374151;
+            --light-gray: #f3f4f6;
+            --white: #ffffff;
+            --text-dark: #1f2937;
+            --text-light: #6b7280;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: var(--white);
+        }
+
+        /* Navigation */
+        nav {
+            background: var(--white);
+            padding: 1rem 5%;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-text {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--navy-blue);
+        }
+
+        .logo-subtext {
+            font-size: 0.7rem;
+            color: var(--text-light);
+            margin-top: -5px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--navy-blue);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--navy-blue) 0%, var(--dark-blue) 100%);
+            color: var(--white);
+            padding: 8rem 5% 5rem;
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 80%;
+            height: 200%;
+            background: rgba(255,255,255,0.05);
+            transform: rotate(-15deg);
+        }
+
+        .hero-content {
+            max-width: 800px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: var(--white);
+            color: var(--navy-blue);
+            padding: 1rem 2.5rem;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+
+        /* Decorative Elements */
+        .decorative-lines {
+            position: absolute;
+            bottom: 50px;
+            right: 50px;
+            display: flex;
+            gap: 10px;
+            opacity: 0.3;
+        }
+
+        .line {
+            width: 60px;
+            height: 4px;
+            background: var(--white);
+            transform: skewX(-20deg);
+        }
+
+        /* Section Titles */
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--navy-blue);
+            margin-bottom: 1rem;
+        }
+
+        .section-title .underline {
+            width: 80px;
+            height: 4px;
+            background: var(--navy-blue);
+            margin: 0 auto;
+        }
+
+        /* About Section */
+        .about {
+            padding: 5rem 5%;
+            background: var(--light-gray);
+        }
+
+        .about-content {
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .about-content p {
+            font-size: 1.2rem;
+            color: var(--text-light);
+            margin-bottom: 1.5rem;
+        }
+
+        /* Business Model Section */
+        .business-model {
+            padding: 5rem 5%;
+            background: var(--white);
+        }
+
+        .model-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 2rem;
+            max-width: 1000px;
+            margin: 0 auto;
+            position: relative;
+            flex-wrap: wrap;
+        }
+
+        .model-entity {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 1.5rem;
+            color: var(--white);
+            font-weight: bold;
+            font-size: 1.2rem;
+            position: relative;
+            transition: transform 0.3s;
+        }
+
+        .model-entity:hover {
+            transform: scale(1.05);
+        }
+
+        .entity-distributor {
+            background: var(--dark-gray);
+            clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 100%, 0 50%);
+        }
+
+        .entity-ems {
+            background: var(--navy-blue);
+            width: 280px;
+            height: 280px;
+            font-size: 1.5rem;
+            clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 100%, 0 50%);
+        }
+
+        .entity-manufacturer {
+            background: var(--medium-gray);
+            clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 100%, 0 50%);
+        }
+
+        .model-arrows {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .arrow {
+            font-size: 2.5rem;
+            color: var(--navy-blue);
+            animation: pulse 2s infinite;
+        }
+
+        .arrow.gray {
+            color: var(--medium-gray);
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.7; transform: scale(1.1); }
+        }
+
+        .model-description {
+            text-align: center;
+            max-width: 600px;
+            margin: 3rem auto 0;
+            color: var(--text-light);
+            font-size: 1.1rem;
+        }
+
+        /* What We Offer Section */
+        .what-we-offer {
+            padding: 5rem 5%;
+            background: var(--light-gray);
+        }
+
+        .offer-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .offer-grid::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: repeating-linear-gradient(
+                to bottom,
+                var(--navy-blue) 0,
+                var(--navy-blue) 10px,
+                transparent 10px,
+                transparent 30px
+            );
+            transform: translateX(-50%);
+        }
+
+        .offer-item {
+            padding: 2rem;
+            text-align: center;
+            position: relative;
+            transition: transform 0.3s;
+        }
+
+        .offer-item:hover {
+            transform: scale(1.05);
+        }
+
+        .offer-number {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--white);
+            margin: 0 auto 1.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .offer-item:nth-child(1) .offer-number { background: var(--navy-blue); }
+        .offer-item:nth-child(2) .offer-number { background: var(--medium-gray); }
+        .offer-item:nth-child(3) .offer-number { background: var(--dark-gray); }
+        .offer-item:nth-child(4) .offer-number { background: var(--medium-gray); }
+        .offer-item:nth-child(5) .offer-number { background: var(--dark-gray); }
+        .offer-item:nth-child(6) .offer-number { background: var(--navy-blue); }
+
+        .offer-item h3 {
+            color: var(--navy-blue);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .offer-item p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        .offer-left {
+            text-align: right;
+        }
+
+        .offer-right {
+            text-align: left;
+        }
+
+        /* Services Section */
+        .services {
+            padding: 5rem 5%;
+            background: var(--navy-blue);
+            color: var(--white);
+        }
+
+        .services .section-title h2 {
+            color: var(--white);
+        }
+
+        .services .section-title .underline {
+            background: var(--white);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .service-card {
+            background: rgba(255,255,255,0.1);
+            padding: 2.5rem;
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+            transition: transform 0.3s, background 0.3s;
+            border-left: 4px solid var(--white);
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255,255,255,0.15);
+        }
+
+        .service-number {
+            font-size: 3rem;
+            font-weight: bold;
+            opacity: 0.3;
+            margin-bottom: 1rem;
+        }
+
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .service-card p {
+            opacity: 0.9;
+            line-height: 1.7;
+        }
+
+        .target-client {
+            margin-top: 1.5rem;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255,255,255,0.3);
+            font-style: italic;
+            opacity: 0.8;
+        }
+
+        /* Clienteles Section */
+        .clienteles {
+            padding: 5rem 5%;
+            background: var(--white);
+        }
+
+        .clienteles-intro {
+            text-align: center;
+            max-width: 800px;
+            margin: -1rem auto 3rem;
+            color: var(--text-light);
+            font-size: 1.1rem;
+        }
+
+        .logos-grid {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 1.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo-box {
+            background: var(--light-gray);
+            padding: 1.5rem;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100px;
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+
+        .logo-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .logo-box span {
+            font-weight: bold;
+            color: var(--navy-blue);
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        .logo-box.highlight {
+            background: var(--navy-blue);
+        }
+
+        .logo-box.highlight span {
+            color: var(--white);
+        }
+
+        /* Why Choose Us */
+        .why-us {
+            padding: 5rem 5%;
+            background: var(--light-gray);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .feature {
+            text-align: center;
+            padding: 2rem;
+            background: var(--white);
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+
+        .feature:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature h3 {
+            color: var(--navy-blue);
+            margin-bottom: 0.5rem;
+        }
+
+        .feature p {
+            color: var(--text-light);
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 5rem 5%;
+            background: var(--white);
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            background: var(--light-gray);
+            padding: 3rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        .contact-info h3 {
+            color: var(--navy-blue);
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+        }
+
+        .address-box {
+            margin-bottom: 2rem;
+        }
+
+        .address-box h4 {
+            color: var(--navy-blue);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .address-box p {
+            color: var(--text-light);
+            line-height: 1.8;
+        }
+
+        .team-member {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            padding: 1rem;
+            background: var(--white);
+            border-radius: 8px;
+            transition: transform 0.3s;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .team-member:hover {
+            transform: translateX(5px);
+        }
+
+        .member-photo {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--navy-blue), var(--dark-blue));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 2rem;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .member-info h4 {
+            color: var(--navy-blue);
+            margin-bottom: 0.3rem;
+        }
+
+        .member-info .position {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .member-info .contact-detail {
+            font-size: 0.9rem;
+            color: var(--text-dark);
+            margin: 0.2rem 0;
+        }
+
+        .member-info a {
+            color: var(--navy-blue);
+            text-decoration: none;
+        }
+
+        .member-info a:hover {
+            text-decoration: underline;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--navy-blue);
+            color: var(--white);
+            padding: 2rem 5%;
+            text-align: center;
+        }
+
+        footer p {
+            opacity: 0.9;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .logos-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        @media (max-width: 992px) {
+            .offer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .offer-grid::before {
+                display: none;
+            }
+            
+            .offer-left, .offer-right {
+                text-align: center;
+            }
+
+            .model-container {
+                flex-direction: column;
+            }
+
+            .model-arrows {
+                flex-direction: row;
+            }
+
+            .arrow {
+                transform: rotate(90deg);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            .offer-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .logos-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .entity-ems {
+                width: 220px;
+                height: 220px;
+                font-size: 1.2rem;
+            }
+
+            .model-entity {
+                width: 160px;
+                height: 160px;
+                font-size: 1rem;
+            }
+        }
+
+        /* Smooth Scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Animation */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .offer-item, .service-card, .feature, .team-member, .logo-box, .model-entity {
+            animation: fadeInUp 0.6s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">
+            <div>
+                <div class="logo-text">EMS</div>
+                <div class="logo-subtext">EURO MEDICAL SERVICES SDN. BHD.</div>
+            </div>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#business-model">Business Model</a></li>
+            <li><a href="#offerings">Offerings</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#clienteles">Partners</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Connecting Global Manufacturers with ASEAN Markets</h1>
+            <p>Your trusted partner for medical services sourcing, market entry, and technology transfer in Malaysia and the wider ASEAN region.</p>
+            <a href="#contact" class="cta-button">Get in Touch</a>
+        </div>
+        <div class="decorative-lines">
+            <div class="line"></div>
+            <div class="line"></div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="section-title">
+            <h2>What We Do</h2>
+            <div class="underline"></div>
+        </div>
+        <div class="about-content">
+            <p>Euro Medical Services sources manufacturers and products for clients, with a focus on quality and exceptional customer service.</p>
+            <p>We aim to establish business partnerships between distributors and global manufacturers. We offer interface management for market expansion, distributor connections, and technology transfer across Malaysia and ASEAN.</p>
+        </div>
+    </section>
+
+    <!-- Business Model Section -->
+    <section class="business-model" id="business-model">
+        <div class="section-title">
+            <h2>Our Business Model</h2>
+            <div class="underline"></div>
+        </div>
+        <div class="model-container">
+            <div class="model-entity entity-distributor">
+                Local<br>Distributor
+            </div>
+            <div class="model-arrows">
+                <span class="arrow">↔</span>
+            </div>
+            <div class="model-entity entity-ems">
+                Euro Medical<br>Services
+            </div>
+            <div class="model-arrows">
+                <span class="arrow gray">↔</span>
+            </div>
+            <div class="model-entity entity-manufacturer">
+                Global<br>Manufacturer
+            </div>
+        </div>
+        <p class="model-description">
+            EMS serves as the strategic intermediary connecting local distributors with global manufacturers, 
+            facilitating seamless partnerships, market entry, and long-term business growth across the ASEAN region.
+        </p>
+    </section>
+
+    <!-- What We Offer Section -->
+    <section class="what-we-offer" id="offerings">
+        <div class="section-title">
+            <h2>What We Offer</h2>
+            <div class="underline"></div>
+        </div>
+        <div class="offer-grid">
+            <div class="offer-item offer-left">
+                <div class="offer-number">01</div>
+                <h3>Business Plans</h3>
+                <p>Develop business plans with market price analysis for manufacturers and suppliers.</p>
+            </div>
+            <div class="offer-item offer-right">
+                <div class="offer-number">04</div>
+                <h3>Outsource Products</h3>
+                <p>Outsource potential products from manufacturers to establish long-term business opportunities.</p>
+            </div>
+            <div class="offer-item offer-left">
+                <div class="offer-number">02</div>
+                <h3>Intermediary Services</h3>
+                <p>Provide intermediary services for effective communication between manufacturers and distributors.</p>
+            </div>
+            <div class="offer-item offer-right">
+                <div class="offer-number">05</div>
+                <h3>Marketing Campaigns</h3>
+                <p>Run marketing campaigns to find distribution channels for the manufacturer's products.</p>
+            </div>
+            <div class="offer-item offer-left">
+                <div class="offer-number">03</div>
+                <h3>Project Management</h3>
+                <p>Project management and execution to bridge the gap between manufacturers and distributors.</p>
+            </div>
+            <div class="offer-item offer-right">
+                <div class="offer-number">06</div>
+                <h3>Product Registration</h3>
+                <p>Provide consultation services for end-to-end product registration (MDA registration, Malaysia).</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <div class="section-title">
+            <h2>Our Core Services</h2>
+            <div class="underline"></div>
+        </div>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-number">01</div>
+                <h3>Manufacturer Support</h3>
+                <p>Looking to expand into Malaysia and the wider ASEAN region? EMS supports market entry through local market research, regulatory guidance, distributor identification, and partnership management.</p>
+                <div class="target-client">For: Global manufacturers seeking ASEAN market entry</div>
+            </div>
+
+            <div class="service-card">
+                <div class="service-number">02</div>
+                <h3>Distributor Support</h3>
+                <p>Seeking reliable global manufacturers and high-quality products? EMS connects distributors with vetted manufacturers, negotiates partnerships, and supports ongoing collaboration.</p>
+                <div class="target-client">For: Local distributors seeking quality products</div>
+            </div>
+
+            <div class="service-card">
+                <div class="service-number">03</div>
+                <h3>Technology Transfer & Manufacturing</h3>
+                <p>EMS supports global companies in transferring manufacturing technology and connecting with local partners in Malaysia and ASEAN, including partner selection, documentation, training and quality systems.</p>
+                <div class="target-client">For: Companies seeking technology transfer</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Clienteles Section -->
+    <section class="clienteles" id="clienteles">
+        <div class="section-title">
+            <h2>Manufacturer Clienteles</h2>
+            <div class="underline"></div>
+        </div>
+        <p class="clienteles-intro">
+            EMS has a successful track record of contracting and collaborating with numerous foreign manufacturers.
+        </p>
+        <div class="logos-grid">
+            <div class="logo-box"><span>ANTON<br>HIPP</span></div>
+            <div class="logo-box"><span>LT<br>TECHNOLOGIES</span></div>
+            <div class="logo-box"><span>ARRAS</span></div>
+            <div class="logo-box"><span>ABN<br>HEALTHCARE</span></div>
+            <div class="logo-box"><span>KLAS<br>MEDICAL</span></div>
+            <div class="logo-box"><span>MARIOTTI</span></div>
+            <div class="logo-box"><span>EBERLE</span></div>
+            <div class="logo-box"><span>Neuron<br>Guard</span></div>
+            <div class="logo-box"><span>GETSCH+HILLER</span></div>
+            <div class="logo-box"><span>MASMEC</span></div>
+            <div class="logo-box"><span>AMNOTEC</span></div>
+            <div class="logo-box"><span>dimedo</span></div>
+            <div class="logo-box"><span>EM<br>INSTRUMENTE</span></div>
+            <div class="logo-box"><span>Fischer</span></div>
+            <div class="logo-box"><span>NEUROHEDEX</span></div>
+            <div class="logo-box"><span>TROKAMED</span></div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="why-us">
+        <div class="section-title">
+            <h2>Why Choose EMS</h2>
+            <div class="underline"></div>
+        </div>
+        <div class="features-grid">
+            <div class="feature">
+                <div class="feature-icon">🎯</div>
+                <h3>Market Expertise</h3>
+                <p>Deep knowledge of Malaysia and ASEAN markets</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">🤝</div>
+                <h3>Trusted Partnerships</h3>
+                <p>Vetted network of manufacturers and distributors</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">⚖️</div>
+                <h3>Regulatory Guidance</h3>
+                <p>Expert navigation of local regulations</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">⭐</div>
+                <h3>Quality Focus</h3>
+                <p>Commitment to exceptional service and standards</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="section-title">
+            <h2>Contact Us</h2>
+            <div class="underline"></div>
+        </div>
+        <div class="contact-container">
+            <div class="contact-info">
+                <h3>Get In Touch</h3>
+                
+                <div class="address-box">
+                    <h4>📍 Address</h4>
+                    <p>
+                        Euro Medical Services Sdn Bhd<br>
+                        No. 33-3 Jalan OP1/2<br>
+                        Pusat Perdagangan One Puchong<br>
+                        Bandar Puchong Jaya<br>
+                        47170 Puchong, Selangor, Malaysia
+                    </p>
+                </div>
+            </div>
+
+            <div class="team-contacts">
+                <h3 style="color: var(--navy-blue); margin-bottom: 1.5rem;">Our Team</h3>
+                
+                <div class="team-member">
+                    <div class="member-photo">JV</div>
+                    <div class="member-info">
+                        <h4>JAYA VEERAN</h4>
+                        <div class="position">Consultant</div>
+                        <div class="contact-detail">📧 <a href="mailto:veeran6975@hotmail.com">veeran6975@hotmail.com</a></div>
+                        <div class="contact-detail">📱 +60 12-3935 379 (Malaysia)</div>
+                    </div>
+                </div>
+
+                <div class="team-member">
+                    <div class="member-photo">YG</div>
+                    <div class="member-info">
+                        <h4>YOSUKE GASSNER</h4>
+                        <div class="position">Business Development & Manager</div>
+                        <div class="contact-detail">📧 <a href="mailto:yosuke@euromedsvc.com">yosuke@euromedsvc.com</a></div>
+                        <div class="contact-detail">📱 +60 11-5119 4730 (Malaysia)</div>
+                    </div>
+                </div>
+
+                <div class="team-member">
+                    <div class="member-photo">TC</div>
+                    <div class="member-info">
+                        <h4>TUNG CC</h4>
+                        <div class="position">Sales Channel Manager</div>
+                        <div class="contact-detail">📧 <a href="mailto:tungcc@euromedsvc.com">tungcc@euromedsvc.com</a></div>
+                        <div class="contact-detail">📱 +60 12-308 8990 (Malaysia)</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Euro Medical Services Sdn. Bhd. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add scroll effect to navigation
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                nav.style.background = 'rgba(255, 255, 255, 0.98)';
+            } else {
+                nav.style.background = '#ffffff';
+            }
+        });
+
+        // Animate elements on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.offer-item, .service-card, .feature, .team-member, .logo-box, .model-entity').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'opacity 0.6s ease-out, transform 0.6s ease-out';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
